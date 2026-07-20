@@ -22,7 +22,7 @@ export function MemoryCard({ memory, index }: MemoryCardProps) {
 
   // Seleciona o ícone do Lucide dinamicamente
   const IconComponent = (
-    LucideIcons as Record<string, React.ComponentType<{ size?: number }>>
+    LucideIcons as any
   )[memory.icon] || LucideIcons.Heart;
 
   const handleCardClick = (e: React.MouseEvent) => {

@@ -13,7 +13,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Card, CardContent } from '@/components/ui/card';
 import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { finalLoveLetterConfig, photoCarouselConfig } from '../data/memories';
 

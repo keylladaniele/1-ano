@@ -17,7 +17,6 @@ import {
 import { Memory } from '../types/index';
 import { useMemories } from '../contexts/MemoriesContext';
 import { CheckCircle, XCircle } from 'lucide-react';
-import Confetti from 'react-confetti';
 
 interface QuizModalProps {
   memory: Memory | null;
@@ -76,7 +75,7 @@ export function QuizModal({ memory, isOpen, onClose }: QuizModalProps) {
   const [showConfetti, setShowConfetti] = useState(false);
   const [shakeError, setShakeError] = useState(false);
 
-  const timeoutRefs = useRef<NodeJS.Timeout[]>([]);
+  const timeoutRefs = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   // Reseta o estado e limpa os timers quando o modal abre/fecha
   useEffect(() => {
