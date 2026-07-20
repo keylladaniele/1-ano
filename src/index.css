@@ -1,0 +1,249 @@
+/* index.css */
+/* Estilos globais para o site comemorativo */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Nunito:wght@400;600;700&display=swap');
+
+/* Importa o Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   IMPORTAÇÃO DE FONTES
+   ========================================= */
+
+/* =========================================
+   VARIÁVEIS CSS CUSTOMIZADAS
+   Paleta "Piquenique Romântico Geek"
+   ========================================= */
+:root {
+  /* Cores principais */
+  --color-sky: #bfdbfe;          /* azul céu pastel */
+  --color-grass: #bbf7d0;        /* verde grama suave */
+  --color-rose: #fce7f3;         /* rosa claro */
+  --color-lavender: #e9d5ff;     /* lavanda */
+  --color-cream: #fef9f0;        /* creme */
+
+  /* Cores de acento */
+  --color-purple-main: #7c3aed;
+  --color-pink-main: #db2777;
+  --color-blue-main: #2563eb;
+
+  /* Fontes */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* =========================================
+   RESET E BASE
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+/* =========================================
+   TIPOGRAFIA
+   ========================================= */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+/* Títulos com gradiente (use a classe .title-gradient) */
+.title-gradient {
+  background: linear-gradient(135deg, #7c3aed, #db2777, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =========================================
+   SCROLLBAR CUSTOMIZADA
+   Estilo suave no tema roxo/rosa
+   ========================================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3e8ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #a78bfa, #f472b6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #7c3aed, #db2777);
+}
+
+/* =========================================
+   ANIMAÇÕES GLOBAIS
+   ========================================= */
+
+/* Floating - usado nos emojis decorativos */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Shimmer - usado nos cartões */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+/* Pulse suave para o botão final */
+@keyframes pulse-soft {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(236, 72, 153, 0);
+    transform: scale(1.03);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Shake para o modal de erro */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* =========================================
+   ESTILOS DE CARTÕES
+   ========================================= */
+
+/* Cartão de memória - efeito glassmorphism leve */
+.memory-card {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Hover com elevação */
+.memory-card:hover {
+  transform: translateY(-6px);
+}
+
+/* =========================================
+   BARRA DE PROGRESSO
+   ========================================= */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+/* =========================================
+   DIALOG (shadcn) - CUSTOMIZAÇÕES
+   ========================================= */
+[data-radix-dialog-overlay] {
+  background: rgba(15, 10, 30, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .memory-card {
+    margin-top: 0 !important;
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+   ========================================= */
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid #7c3aed;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   UTILITÁRIOS CUSTOMIZADOS
+   ========================================= */
+
+/* Texto com clip para gradiente */
+.text-gradient {
+  background: linear-gradient(to right, #7c3aed, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Linha decorativa */
+.divider-gradient {
+  height: 2px;
+  background: linear-gradient(to right, transparent, #a78bfa, #f472b6, transparent);
+  border: none;
+}
